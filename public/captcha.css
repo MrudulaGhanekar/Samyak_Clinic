@@ -1,0 +1,35 @@
+.abc-img{
+	background-image: url("Bg.png");
+	height: 800px;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size:cover;
+	position:center;
+}
+.container{
+	position:center;
+	margin: 0px;	
+	padding: 50px;
+	text-align:center;
+	font-size:25px ;
+	font-family:'Times New Roman';
+	color:black;
+}
+.btn{
+
+	background-color: #f1c462;
+	color: rgb(3, 3, 3);
+	padding: 16px 20px;
+	border: none;
+	cursor: pointer;
+	width: 50%;
+	opacity: 0.9;
+	border-radius:12px;
+	font-size: 20px;
+
+}
+
+.btn:hover {
+	opacity: 1;
+}
+

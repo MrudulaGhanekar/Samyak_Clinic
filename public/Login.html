@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<link rel="stylesheet" href="Login.css" type="text/css">
+<body>
+    <div class="sign-img">
+        <div class="container">
+            <h1><u>Login</u></h1>
+            <label for="email"><b>Email:</b></label>
+            <input type="email" placeholder="Enter your Email Id" id="signInemail"><br><br>
+            
+            <label for="password"><b>Password</b></label>
+            <input type="password" id="signInpassword" name="psw"
+               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}"
+			   placeholder="Enter your Password" id="signInpassword"
+               title="Must contain at least 1 number|| 1 uppercase & lowercase letter|| At least 6 or more characters"><br><br>
+
+            <button class="btn" id="Login">
+                Login
+            </button><br><br>
+            <div class="register">
+                Need an account?<a href="Regi.html">Register here</a>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+<script>
+var userSignIn = document.getElementById("Login");
+	userSignIn.addEventListener('click',()=>{
+		// let signUPname = document.getElementById("signUPname").value; // 
+		let signInemail = document.getElementById("signInemail").value; 
+		let signInpassword = document.getElementById("signInpassword").value;
+		fetch("/signIn",{
+			method:"POST",
+			headers: {
+            	'Content-Type': 'application/json'
+        	},
+			body: JSON.stringify({signInemail,signInpassword})
+		}).then((data)=>{
+			return data.json()
+		}).then((data)=>{
+			console.log(data)
+			if(data.succsess){
+				alert(data.message);
+				window.location.href = "index.html";
+			}else{
+				alert("Err: "+data.message);
+			}
+
+		})
+	})
+</script>
+</html>

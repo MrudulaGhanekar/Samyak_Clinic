@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback</title>
+    <link rel="stylesheet" href="feedback.css">
+  </head>
+  <body>
+  <form action="https://api.web3forms.com/submit" method="POST">
+
+    <input type="hidden" name="access_key" value="aedbc3f7-8c71-4658-98b0-d162995f4781">
+    <div class="panel-container">
+      <h1>How satisfied are you with our Clinic?</h1>
+	    <div class="input-container">
+              <input type="text" name="name" class="input" placeholder="Username">
+            
+            </div>
+            <div class="input-container">
+              <input type="email" name="email" class="input" placeholder="Email">
+            </div>
+
+            <div class="input-container">
+              <input type="tel" name="phone" class="input" placeholder="Phone No.">
+            </div>
+
+            <div class="input-container textarea">
+              <textarea name="message" class="input" placeholder="Message"></textarea>
+            </div>
+      
+      <button class="btn">Send Feedback</button>
+    </div>
+	</form>
+  </body>
+  <script src="feedback.js"></script>
+</html>

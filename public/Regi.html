@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Registration</title>
+
+	<link rel="stylesheet" href="captcha.css">
+
+	<script src="captcha.js"></script>
+</head>
+<body onload="generate()">
+	<div class="abc-img">
+		<form  class="container" onsubmit="return printmsg()">
+
+			<h1>Registration</h1><br>
+
+			<label for="first name"><b>Name:</b></label>
+            <input type="text" placeholder="Enter your Name" id="signUPname"><br><br>
+    
+            <label for="mobile no."><b>Mobile Number</b></label>
+            <input type="number" placeholder="Enter your Mobile Number"  id="signUPmobile"
+               pattern=">=10"
+               title="Must contain 10 numbers"><br><br>
+
+            <label for="email"><b>Email:</b></label>
+            <input type="email" placeholder="Enter your Email Id"  id="signUPemail"><br><br>
+
+        	<label for="psw"><b>Password:</b></label>
+        	<input type="password"
+               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}"
+			   placeholder="Enter your Password" id="signUPpassword"
+               title="Must contain at least 1 number|| 1 uppercase & lowercase letter|| At least 6 or more characters"><br><br><br>
+			   
+				<div id="user-input" class="inline">
+					<input type="text"
+						   id="txtCaptcha"
+						   placeholder="Captcha code" />
+				</div><br>
+			 
+				<div class="inline" onclick="generate()">
+					<i class="fas fa-sync"></i>
+				</div>
+			 
+				<div id="image"
+					 class="inline"
+					 selectable="False">
+				</div><br><br>
+				
+				<button class="btn" id="signUp"><b>Submit</b></button>
+    </form>
+</div>
+</body>
+<script>
+	var userSignUp = document.getElementById("signUp");
+	userSignUp.addEventListener('click',()=>{
+		let signUPname = document.getElementById("signUPname").value; 
+		let signUPemail = document.getElementById("signUPemail").value; 
+		let signUPmobile = document.getElementById("signUPmobile").value;
+		let signUPpassword = document.getElementById("signUPpassword").value;
+		fetch("/signUP",{
+			method:"POST",
+			headers: {
+            	'Content-Type': 'application/json'
+        	},
+			body: JSON.stringify({signUPname, signUPmobile,signUPemail,signUPpassword})
+		}).then((data)=>{
+			return data.json()
+		}).then((data)=>{
+			console.log(data)
+			if(data.succsess){
+				alert(data.message);
+			}else{
+				alert("Err: "+data.message);
+			}
+			
+		})
+	})
+
+</script> 
+</html>
